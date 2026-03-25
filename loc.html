@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Location Sender</title>
+</head>
+<body>
+  <h2>Getting Location...</h2>
+  <p id="output"></p>
+
+  <script>
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(sendPosition);
+    } else {
+      document.getElementById("output").innerHTML = "Geolocation not supported.";
+    }
+
+    function sendPosition(position) {
+      let lat = position.coords.latitude;
+      let lon = position.coords.longitude;
+
+      document.getElementById("output").innerHTML =
+        "Latitude: " + lat + "<br>Longitude: " + lon;
+
+      window.location.href =
+  "https://maps.google.com/?q=" + lat + "," + lon;
+}
+  </script>
+</body>
+</html>
